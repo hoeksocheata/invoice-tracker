@@ -23,11 +23,11 @@ At my work, the monthly tax records are typed into an Excel workbook by hand. It
 
 | Login | Dashboard |
 |---|---|
-| ![Login](docs/screenshots/login.png) | ![Dashboard](docs/screenshots/dashboard.png) |
+| ![Login](screenshots/Login.png) | ![Dashboard](screenshots/dashboard.png) |
 
 | Monthly tax page | Import preview |
 |---|---|
-| ![Tax](docs/screenshots/tax-report.png) | ![Import](docs/screenshots/import-preview.png) |
+| ![Tax](screenshots/tax.png) | ![Import](screenshots/import.png) |
 
 (Screenshots use fake data. See "Demo mode" below.)
 
