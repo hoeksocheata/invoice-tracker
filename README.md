@@ -25,9 +25,21 @@ At my work, the monthly tax records are typed into an Excel workbook by hand. It
 |---|---|
 | ![Login](screenshots/Login.png) | ![Dashboard](screenshots/dashboard.png) |
 
-| Monthly tax page | Import preview |
+| Clients | Invoices |
 |---|---|
-| ![Tax](screenshots/tax.png) | ![Import](screenshots/import.png) |
+| ![Clients](screenshots/client.png) | ![Invoices](screenshots/invoice.png) |
+
+| Expenses | Import preview |
+|---|---|
+| ![Expenses](screenshots/expense.png) | ![Import](screenshots/import.png) |
+
+| Monthly tax | Tax view 1 |
+|---|---|
+| ![Tax](screenshots/tax.png) | ![Tax 1](screenshots/tax-1.png) |
+
+| Tax view 2 | Tax view 3 |
+|---|---|
+| ![Tax 2](screenshots/tax-2.png) | ![Tax 3](screenshots/tax-3.png) |
 
 (Screenshots use fake data. See "Demo mode" below.)
 
