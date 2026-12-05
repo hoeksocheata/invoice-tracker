@@ -1,25 +1,84 @@
-# 📊 Mini Invoice & Expense Tracker (Laravel & MySQL)
+# Invoice & Monthly Tax Tracker
 
-ប្រព័ន្ធគ្រប់គ្រងវិក្កយបត្រ និងការចំណាយប្រចាំខែ ដែលខ្ញុំបានបង្កើតឡើងដោយប្រើប្រាស់ Laravel ដើម្បីជួយសម្រួលដល់ការងារគណនេយ្យ និងការប្រកាសពន្ធដារប្រចាំខែរបស់ក្រុមហ៊ុន។
+A Laravel web app that helps a small firm in Cambodia keep invoices and expenses, and **prepare the monthly tax filing** (VAT, prepayment of profit tax, salary tax, withholding tax) from the same data.
 
----
+> Khmer description: [README.km.md](README.km.md)
 
-## 📷 រូបរាងលទ្ធផលនៃកម្មវិធី (Application Screenshots)
+## Why I built it
 
-### 1. ផ្ទាំង Dashboard របាយការណ៍ហិរញ្ញវត្ថុ និង Form បញ្ចូលទិន្នន័យ
-<img src="screenshots/Screenshot 2026-07-08 125705.png" width="100%">
+At my work, the monthly tax records are typed into an Excel workbook by hand. It is slow, and it is easy to make mistakes (for example a wrong year in a date). This app reads that workbook, checks it, calculates the taxes, and exports a new Excel report.
 
-### 2. បញ្ជីវិក្កយបត្រដែលបានចេញរួច (Recent Invoices Table)
-<img src="screenshots/Screenshot 2026-07-08 125730.png" width="100%">
+## Features
 
----
+- **Invoices** – several items per invoice, 10% VAT, USD and Riel (KHR) amounts, paid / unpaid / overdue status, edit, print or save as PDF
+- **Expenses** – supplier, tax number (TIN), purchase type, withholding-tax tag
+- **Dashboard** – totals, income vs. expense chart for the last 6 months, expenses by category, search and filters, dark mode
+- **Monthly tax page** – VAT return boxes, 1% prepayment of profit tax, salary tax (TOS), fringe-benefit tax, withholding tax, and a payment summary
+- **Excel import** – upload the monthly workbook, see a preview, fix dates and types, then confirm. Importing the same file twice does not create duplicates
+- **Excel export** – one workbook with 7 sheets (Sale, Purchase, WHT, Fringe Benefit, TOS, VAT, Summary). Totals are live Excel formulas, so they can still be edited
+- **Checks before filing** – exchange rate not confirmed, missing tax numbers, dates outside the month, clients billed last month but not this month
+- **Login / logout** with a limit on login attempts
 
-## 🚀 មុខងារសំខាន់ៗ (Key Features)
-* **Automated Tax Calculation:** គណនាប្រាក់ពន្ធដារអាករ (Estimated VAT 10%) និងទឹកប្រាក់សរុប (Total Amount) ដោយស្វ័យប្រវត្តិតាមរយៈកូដ Backend។
-* **Relational Database (1-to-Many):** រចនាសម្ព័ន្ធទិន្នន័យ MySQL តភ្ជាប់រវាង ក្រុមហ៊ុនអតិថិជន (Clients), វិក្កយបត្រ (Invoices) និងមុខទំនិញលម្អិត (Invoice Items)។
-* **Financial Tracking:** ផ្ទាំងគ្រប់គ្រង និងកត់ត្រារាល់ការចំណាយ (Expenses) ទៅតាមប្រភេទនីមួយៗ (Rent, Utilities, Salary)។
+## Screenshots
 
-## 🛠️ បច្ចេកវិទ្យាដែលប្រើប្រាស់ (Tech Stack)
-* **Backend Framework:** Laravel 12 (PHP 8.2)
-* **Database:** MySQL
-* **Frontend UI:** Bootstrap 5, HTML5, CSS3
+| Login | Dashboard |
+|---|---|
+| ![Login](docs/screenshots/login.png) | ![Dashboard](docs/screenshots/dashboard.png) |
+
+| Monthly tax page | Import preview |
+|---|---|
+| ![Tax](docs/screenshots/tax-report.png) | ![Import](docs/screenshots/import-preview.png) |
+
+(Screenshots use fake data. See "Demo mode" below.)
+
+## Tech stack
+
+PHP 8.2+, Laravel 12, SQLite or MySQL, Bootstrap 5, Chart.js, [PhpSpreadsheet](https://phpspreadsheet.readthedocs.io/)
+
+## Getting started
+
+Requirements: PHP 8.2+ with the `gd`, `zip`, `mbstring` and `sqlite3` (or `pdo_mysql`) extensions, and Composer.
+
+```bash
+git clone https://github.com/hoeksocheata/invoice-tracker.git
+cd invoice-tracker
+composer install
+cp .env.example .env          # on Windows: copy .env.example .env
+php artisan key:generate
+# set ADMIN_EMAIL and ADMIN_PASSWORD in .env
+php artisan migrate
+php artisan db:seed           # creates the login account
+php artisan serve
+```
+
+Open http://127.0.0.1:8000 and log in. If `ADMIN_PASSWORD` is empty, `db:seed` prints a random password once.
+
+Company name, tax number, address and exchange-rate defaults are read from `.env` (`TAX_*`, `INVOICE_*`). See `.env.example`.
+
+## Demo mode (fake data, for screenshots)
+
+This uses a **separate database file**, so it never touches your real data. In PowerShell:
+
+```powershell
+$env:DB_CONNECTION = "sqlite"
+$env:DB_DATABASE = "$PWD\database\demo.sqlite"
+$env:INVOICE_COMPANY_NAME = "Demo Company"
+New-Item database\demo.sqlite -ItemType File -Force
+php artisan migrate --force
+php artisan db:seed --class=DemoSeeder
+php artisan serve
+```
+
+Log in with `demo@example.com` / `demo-password`. The variables only last for that PowerShell window. Everything in the demo data (names, tax numbers, amounts) is invented.
+
+## Notes and limits
+
+- I tested the tax calculation against **one real monthly filing**, and the totals matched the original workbook. Other months and special cases may behave differently, so always check the numbers before you file.
+- There is **one login account and no roles**, and no audit log. Use HTTPS and a strong password if you put it on the internet.
+- This is a personal project, not tax advice.
+
+## Tests
+
+```bash
+php artisan test
+```
